@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Guvva Vaishnavi — Portfolio</title>
+  <meta name="description" content="Creative portfolio built with HTML, CSS and JavaScript — interactive, responsive, and ready to customize." />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa7c7;
+      --accent: linear-gradient(90deg,#7b61ff 0%, #00d4ff 100%);
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Arial,"Segoe UI",sans-serif;
+      background: radial-gradient(1200px 500px at 10% 10%, rgba(123,97,255,0.12), transparent 6%),
+                  radial-gradient(1000px 400px at 90% 90%, rgba(0,212,255,0.06), transparent 6%),
+                  var(--bg);
+      color:#dbe7ff;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      scroll-behavior:smooth;
+      padding-bottom:80px;
+    }
+
+    /* page layout */
+    .wrap{max-width:1100px;margin:32px auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#7b61ff,#00d4ff);display:grid;place-items:center;font-weight:800;color:#071028;font-family:JetBrains Mono}
+    .name{font-size:18px;font-weight:700}
+    .sub{color:var(--muted);font-size:13px}
+
+    /* nav */
+    nav{display:flex;gap:12px}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-size:14px}
+    nav a:hover{color:#fff;background:var(--glass)}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-top:32px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:16px;padding:22px;backdrop-filter: blur(6px);border:1px solid rgba(255,255,255,0.04)}
+
+    .intro h1{font-size:36px;margin:0 0 8px 0;line-height:1.03}
+    .lead{color:var(--muted);margin-bottom:18px}
+
+    .cta{display:flex;gap:12px}
+    .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .btn-primary{background:linear-gradient(90deg,#7b61ff,#00d4ff);color:#071028}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+
+    /* project mock */
+    .mock{height:320px;border-radius:14px;overflow:hidden;position:relative;border:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column}
+    .mock .top{height:34px;background:linear-gradient(180deg,rgba(0,0,0,0.2),transparent);display:flex;align-items:center;padding:6px 10px;gap:8px}
+    .dot{width:10px;height:10px;border-radius:50%}
+    .dot.r{background:#ff7b7b}
+    .dot.y{background:#ffcc66}
+    .dot.g{background:#50ff9a}
+    .screen{flex:1;background:linear-gradient(180deg,#071028,#0b1220);display:grid;place-items:center;color:var(--muted);font-family:JetBrains Mono}
+
+    /* skills */
+    .skills{display:flex;gap:10px;flex-wrap:wrap}
+    .pill{background:var(--glass-2);padding:6px 10px;border-radius:999px;font-weight:600;color:var(--muted);font-size:13px}
+
+    /* sections */
+    section{margin-top:36px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .project{padding:16px;border-radius:12px;min-height:140px;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.03)}
+    .project .meta{color:var(--muted);font-size:12px}
+    .project h3{margin:8px 0 0}
+
+    /* contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 340px;gap:18px}
+    .form label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    .form input,.form textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .form textarea{min-height:120px}
+
+    footer{margin-top:40px;color:var(--muted);font-size:13px;text-align:center}
+
+    /* micro interactions */
+    .glow{position:relative}
+    .glow::after{content:'';position:absolute;inset:-1px;border-radius:inherit;background:linear-gradient(90deg, rgba(123,97,255,0.08), rgba(0,212,255,0.06));opacity:0;transition:opacity .3s}
+    .glow:hover::after{opacity:1}
+
+    /* reveal animations (initial state) */
+    .reveal{opacity:0;transform:translateY(18px) scale(.995);transition:opacity .6s cubic-bezier(.2,.9,.2,1),transform .6s cubic-bezier(.2,.9,.2,1)}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* responsive */
+    @media (max-width:1000px){
+      .hero{grid-template-columns:1fr}
+      .projects-grid, .grid-3{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){
+      .projects-grid, .grid-3{grid-template-columns:1fr}
+      .mock{height:220px}
+      .logo{width:48px;height:48px}
+      .intro h1{font-size:28px}
+    }
+
+    /* tiny animated cursor */
+    .faux-cursor{font-family:JetBrains Mono;font-size:14px;color:#00d4ff;margin-left:6px}
+
+    /* playful floating blobs */
+    .blobs{position:fixed;right:-120px;bottom:-120px;pointer-events:none;opacity:.12}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">GV</div>
+        <div>
+          <div class="name">Guvva Vaishnavi</div>
+          <div class="sub">Frontend & MERN-curious • Creative UI</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card intro reveal">
+          <h1>Build intuitive interfaces<br>with delightful micro-interactions.</h1>
+          <p class="lead">I craft responsive, accessible, and animated frontends using React, Node.js and modern web tools. My pages are fast, maintainable and fun to use.</p>
+
+          <div class="skills" aria-hidden>
+            <span class="pill">HTML</span>
+            <span class="pill">CSS</span>
+            <span class="pill">JavaScript</span>
+            <span class="pill">Java</span>
+            <span class="pill">React</span>
+            <span class="pill">Node.js</span>
+            <span class="pill">Git</span>
+          </div>
+
+          <div style="height:14px"></div>
+
+          <div class="cta">
+            <button class="btn btn-primary" id="view-work">View Work</button>
+            <button class="btn btn-ghost" id="download-resume">Resume</button>
+            <div style="flex:1"></div>
+            <div style="display:flex;align-items:center"><span class="faux-cursor">▍</span><small style="color:var(--muted);margin-left:8px">Available for internships & remote roles</small></div>
+          </div>
+        </div>
+
+        <aside class="card mock reveal">
+          <div class="top">
+            <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+            <div style="flex:1"></div>
+            <div style="font-size:12px;color:var(--muted)"></div>
+          </div>
+          <div class="screen" id="live-preview">
+            <div style="text-align:center">
+              <div style="font-size:14px;color:var(--muted)"></div>
+              <div style="height:8px"></div>
+              <div style="font-weight:700;font-size:18px"></div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="projects" class="reveal">
+        <h2>Selected projects</h2>
+        <div class="projects-grid" style="margin-top:14px">
+          <article class="project card" data-tilt>
+            <div class="meta">Android App, Wamp Server + MySQL Workbench</div>
+            <h3>Malware Detection</h3>
+            <p class="lead meta">A Framework for Reverse Engineered Android Applications</p>
+          </article>
+          <article class="project card" data-tilt>
+            <div class="meta">Full Stack Development</div>
+            <h3>Task Manager</h3>
+            <p class="lead meta">A full-stack task manager with authentication, protected routes, and CRUD operations built using React, Node.js, Express, and Prisma.</p>
+          </article>
+          <article class="project card" data-tilt>
+            <div class="meta">Html/Css/Js/API</div>
+            <h3>Currency Converter</h3>
+            <p class="lead meta"> implemented a real-time Currency Converter
+application with API integration, dynamic DOM manipulation, data formatting using
+Intl.NumberFormat, and responsive UI enhancements.</p>
+          </article>
+          <article class="project card" data-tilt>
+            <div class="meta">Java</div>
+            <h3>Student Management System</h3>
+            <p class="lead meta"> Developed a Java-based Student Management System implementing CRUD operations with efficient duplicate roll number validation using HashMap and object-oriented programming principles.</p>
+          </article>
+          <article class="project card" data-tilt>
+            <div class="meta">Html/Css/Js</div>
+            <h3>Tic Tac Toe Game</h3>
+            <p class="lead meta">Created a browser-based Tic Tac Toe game using HTML, CSS, and JavaScript featuring smooth interactions and logic handling.</p>
+          </article>
+          <article class="project card" data-tilt>
+            <div class="meta">Html/Css/Js</div>
+            <h3>Rock Paper Scissor Game</h3>
+            <p class="lead meta">An interactive Rock-Paper-Scissors game built using HTML, CSS, and JavaScript, focusing on clean UI and game logic.</p>
+          </article>
+
+
+          <article class="project card" data-tilt>
+            <div class="meta">Clone· HTML/CSS</div>
+            <h3>Amazon Clone</h3>
+            <p class="lead meta">Builted a Clone of Amazon Website.</p>
+          </article>
+
+          <article class="project card" data-tilt>
+            <div class="meta">Trainer· Node.js</div>
+            <h3>Ai powered fitness Trainer.</h3>
+            <p class="lead meta">Designed to count pushups, squats and jumps based on angles.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills" class="reveal">
+        <h2>Skills & Tools</h2>
+        <div style="margin-top:12px" class="grid-3">
+          <div class="card">
+            <h4>Frontend</h4>
+            <p class="meta">HTML, CSS, Flexbox, Grid, Responsive Design, Accessibility</p>
+          </div>
+          <div class="card">
+            <h4>JavaScript</h4>
+            <p class="meta"> DOM, Fetch, React, Hooks,API Calls, State Management basics</p>
+          </div>
+          <div class="card">
+            <h4>Backend / Tools</h4>
+            <p class="meta">Node.js, Reactjs, REST APIs, Git</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="reveal">
+        <h2>About me</h2>
+        <div style="margin-top:12px" class="card">
+          <p>I’m a frontend developer who loves turning ideas into polished interfaces. I enjoy component-driven development and learning backend fundamentals to ship full features.</p>
+        </div>
+      </section>
+
+      <section id="contact" class="reveal">
+        <h2>Contact</h2>
+        <div class="contact-grid" style="margin-top:12px">
+          <div class="card form">
+            <form id="contact-form">
+              <label for="name">Name</label>
+              <input id="name" placeholder="Your name" required />
+
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="you@example.com" required />
+
+              <label for="message">Message</label>
+              <textarea id="message" placeholder="Say hi — mention the role or project." required></textarea>
+
+              <div style="height:12px"></div>
+              <div style="display:flex;gap:10px;align-items:center">
+                <button class="btn btn-primary" type="submit">Send message</button>
+                <button class="btn btn-ghost" type="button" id="copy-email">Copy email</button>
+                <div style="flex:1"></div>
+                <div class="meta">Or email: <span id="email-text" style="font-family:JetBrains Mono">guvvavaishnavi2001@gmail.com</span></div>
+              </div>
+            </form>
+          </div>
+
+          <aside class="card">
+            <h4>Quick links</h4>
+            <ul style="padding-left:18px;color:var(--muted)">
+              <li><a href="#projects">Projects</a></li>
+              <li><a href="#skills">Skills</a></li>
+              <li><a href="#about">About</a></li>
+            </ul>
+
+            <div style="height:12px"></div>
+            <div class="meta">Want the code for any section? Tell me which one and I’ll give a focused file.</div>
+          </aside>
+        </div>
+      </section>
+
+      <footer>
+        Built with ❤️ • HTML + CSS + JS — © <span id="year"></span> Guvva Vaishnavi
+      </footer>
+    </main>
+  </div>
+
+  <!-- decorative blobs -->
+  <svg class="blobs" width="600" height="600" viewBox="0 0 600 600" fill="none">
+    <g opacity="0.8">
+      <circle cx="320" cy="420" r="220" fill="#7b61ff" />
+      <circle cx="480" cy="520" r="160" fill="#00d4ff" />
+    </g>
+  </svg>
+
+  <script>
+    // tiny helpers
+    const $ = (sel, root=document)=>root.querySelector(sel);
+    const $$ = (sel, root=document)=>Array.from(root.querySelectorAll(sel));
+
+    // reveal on scroll using IntersectionObserver
+    const reveals = $$('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      for(const e of entries){
+        if(e.isIntersecting) e.target.classList.add('visible');
+      }
+    },{threshold:0.12});
+    reveals.forEach(r=>io.observe(r));
+
+    // tilt effect (lightweight)
+    const tiltEls = $$('[data-tilt]');
+    tiltEls.forEach(el=>{
+      el.addEventListener('mousemove', (ev)=>{
+        const rect = el.getBoundingClientRect();
+        const x = (ev.clientX - rect.left) / rect.width - 0.5;
+        const y = (ev.clientY - rect.top) / rect.height - 0.5;
+        el.style.transform = `translateZ(0) rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*8).toFixed(2)}deg)`;
+      });
+      el.addEventListener('mouseleave', ()=>el.style.transform='');
+    });
+
+    // smooth project preview hover
+    const preview = $('#live-preview');
+    preview.addEventListener('mousemove',(e)=>{
+      const r = preview.getBoundingClientRect();
+      const x = (e.clientX - r.left)/r.width;
+      const y = (e.clientY - r.top)/r.height;
+      preview.style.background = `radial-gradient(circle at ${x*100}% ${y*100}%, rgba(255,255,255,0.03), transparent 20%), linear-gradient(180deg,#071028,#0b1220)`;
+    });
+
+    // view work button
+    $('#view-work').addEventListener('click',()=>location.href='#projects');
+
+    // copy email
+    $('#copy-email').addEventListener('click', async ()=>{
+      const t = $('#email-text').textContent.trim();
+      try{ await navigator.clipboard.writeText(t); alert('Email copied: ' + t); }catch(e){ prompt('Copy this email', t); }
+    });
+
+    // contact form (fake submit) — replace with your backend endpoint
+    $('#contact-form').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = $('#name').value.trim();
+      const email = $('#email').value.trim();
+      const message = $('#message').value.trim();
+      if(!name||!email||!message){ alert('Please fill all fields'); return; }
+      // simulate send
+      const btn = e.target.querySelector('button[type=submit]');
+      const orig = btn.textContent;
+      btn.textContent = 'Sending...'; btn.disabled = true;
+      setTimeout(()=>{ btn.textContent = 'Sent ✓'; alert('Message sent — thank you!'); btn.textContent = orig; btn.disabled = false; e.target.reset(); },1000);
+    });
+
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // resume download (create a small autogenerated resume PDF-like page) — downloads a simple text file for demo
+    $('#download-resume').addEventListener('click', ()=>{
+      const content = `Guvva Vaishnavi\nFrontend Developer\nSkills: HTML, CSS, JavaScript, React, Node.js`;
+      const blob = new Blob([content],{type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='Guvva-Vaishnavi-resume.txt'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // small keyboard effect for the faux cursor in the hero
+    const cursor = document.querySelector('.faux-cursor');
+    let visible = true;
+    setInterval(()=>{ cursor.style.opacity = visible? '1':'0'; visible = !visible; },600);
+
+    // accessibility: reduce motion respect
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(prefersReduced){ document.querySelectorAll('.reveal').forEach(r=>{ r.style.transition='none'; r.classList.add('visible'); }); }
+
+    // small onboarding: if user wants code for a section (per note in UI)
+    // (No backend — this is just interactive.)
+    console.log('Portfolio ready — edit the HTML to add your real projects, links and email.');
+  </script>
+</body>
+</html>
